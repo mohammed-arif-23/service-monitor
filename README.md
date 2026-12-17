@@ -1,13 +1,13 @@
 # Service Monitor
 
-A morning triage dashboard for 30 days of service usage. It uses a small Node HTTP API and a browser UI with zero package dependencies.
+A morning triage dashboard for 30 days of service usage. It uses a small Node HTTP API and a browser UI with an EvilCharts trend powered by Apache ECharts.
 
 ## Run
 
-With Node.js 22 or newer, run:
+With Node.js 22 or newer, install dependencies and start the app:
 
 ```sh
-npm start
+npm ci && npm start
 ```
 
 Open [http://localhost:3000](http://localhost:3000). Run `npm test` for the data-handling tests. The server reads the bundled hiring dataset at startup. `GET /api/usage` returns the cleaned records and data quality counts. The page filters this small snapshot locally.
@@ -19,7 +19,7 @@ Open [http://localhost:3000](http://localhost:3000). Run `npm test` for the data
 - **Reported spend** sums known costs in integer cents. The card includes how many records contributed.
 - **Error rate watch** flags the biggest increase of at least 0.10 percentage points. It compares the final seven days of the selected range with the seven before them, and requires both windows to have a record every day for that service. This is a triage heuristic.
 
-Service, inclusive dates, and service or region search filter the numbers, table, and watch together.
+Service, inclusive dates, and service or region search filter the numbers, table, trend, and watch together. The daily chart uses traffic-weighted error rates and leaves gaps when there are no requests to compute a rate.
 
 ## Data decisions
 
@@ -30,6 +30,8 @@ Service, inclusive dates, and service or region search filter the numbers, table
 - Report days with observations in the breakdown. The source has 241 rows and the API returns 239.
 
 Source: [service-usage.json](https://hiring.id8devhub.com/datasets/service-usage.json).
+
+The area chart and shared modules come from the [EvilCharts registry](https://evilcharts.com/r/echarts-area-chart.json). The upstream MIT license is included under `src/registry`.
 
 ## What I'd change next
 
