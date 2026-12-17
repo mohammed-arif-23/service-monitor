@@ -1,4 +1,5 @@
 import { compareWeeks, totals } from '/usage.js';
+import { mountErrorChart } from '/error-chart.js';
 
 const get = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-US');
@@ -78,12 +79,14 @@ async function start() {
     'Missing service days remain gaps. Weekly comparisons require seven reported days in each window.',
   ].join(' ');
 
+  const renderErrorChart = mountErrorChart(get('error-chart'));
+
   function render() {
     const valid = from.validity.valid && to.validity.valid && from.value <= to.value;
-    for (const id of ['metrics', 'insight', 'breakdown']) {
-      const node = get(id);
-      (id === 'breakdown' ? node.closest('section') : node).hidden = !valid;
-    }
+    get('metrics').hidden = !valid;
+    get('insight').hidden = !valid;
+    get('trend-title').closest('section').hidden = !valid;
+    get('breakdown').closest('section').hidden = !valid;
     if (!valid) {
       get('filter-status').textContent = 'Choose an ordered date range within the dataset.';
       return;
@@ -111,6 +114,7 @@ async function start() {
       : groups.some(group => group.week)
         ? 'No comparable service rose by 0.10 percentage points or more across the latest two seven-day windows.'
         : 'Select at least 14 days with complete reporting for a weekly comparison.';
+    renderErrorChart(selected, from.value, to.value);
     renderMetrics(totals(selected));
     renderTable(groups, dayCount);
   }
