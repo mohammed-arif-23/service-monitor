@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,6 +26,16 @@
       <section id="insight" class="insight" aria-labelledby="insight-title">
         <span class="signal" aria-hidden="true">↗</span>
         <div><h2 id="insight-title">Error rate watch</h2><p id="insight-text"></p></div>
+      </section>
+      <section class="panel trend" aria-labelledby="trend-title">
+        <div class="panel-title trend-title">
+          <div>
+            <h2 id="trend-title">Daily error rate</h2>
+            <p>Failed requests ÷ total requests each day for the selected services.</p>
+          </div>
+          <p id="trend-summary"></p>
+        </div>
+        <div id="error-chart" role="img" aria-label="Daily error rate trend. Period totals and week-over-week changes are listed below."></div>
       </section>
       <section class="panel" aria-labelledby="breakdown">
         <div class="panel-title"><h2 id="breakdown">Service breakdown</h2><p>Sorted by failed requests to surface the largest impact first.</p></div>
