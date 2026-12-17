@@ -7,6 +7,7 @@ const assets = new Map([
   ['/', ['text/html', './public/index.html']],
   ['/styles.css', ['text/css', './public/styles.css']],
   ['/dashboard.js', ['text/javascript', './public/dashboard.js']],
+  ['/error-chart.js', ['text/javascript', './public/error-chart.js']],
   ['/usage.js', ['text/javascript', './usage.js']],
 ]);
 const routes = new Map([...assets].map(([route, [type, file]]) => [
