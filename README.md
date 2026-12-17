@@ -2,6 +2,19 @@
 
 A morning triage dashboard for 30 days of service usage. It uses a small Node HTTP API and a browser UI with an EvilCharts trend powered by Apache ECharts.
 
+[Open the dashboard](https://service-monitor-xi.vercel.app/)
+
+## Data flow
+
+```mermaid
+flowchart LR
+    A["Bundled usage snapshot"] --> B["Normalize and deduplicate"]
+    B --> C["GET /api/usage"]
+    C --> D["Filter in the browser"]
+    D --> E["Metrics and service breakdown"]
+    D --> F["ECharts trend and error watch"]
+```
+
 ## Run
 
 With Node.js 22 or newer, install dependencies and start the app:
