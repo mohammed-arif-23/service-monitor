@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "cp usage.js public/usage.js",
+  "buildCommand": "npm run build && cp usage.js public/usage.js",
   "outputDirectory": "public"
 }
