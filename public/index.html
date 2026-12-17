@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service Monitor · Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell top-inner"><span class="mark" aria-hidden="true">↗</span><strong>Service Monitor</strong><span class="snapshot" id="snapshot">Usage snapshot</span></div></header>
+  <main class="shell">
+    <h1>Service overview</h1>
+    <p class="subtitle">See where requests fail and which services need a closer look.</p>
+    <p id="status" role="status">Loading usage data…</p>
+    <div id="report" hidden>
+      <form id="filters" class="filters" aria-label="Usage filters">
+        <label>Service<select id="service"><option value="">All services</option></select></label>
+        <label>From<input id="from" type="date" required></label>
+        <label>Through<input id="to" type="date" required></label>
+        <label>Search<input id="search" type="search" placeholder="Service or region"></label>
+        <button id="reset" type="button">Reset</button>
+      </form>
+      <p id="filter-status" class="filter-status" role="status"></p>
+      <section id="metrics" class="metrics" aria-label="Key metrics"></section>
+      <section id="insight" class="insight" aria-labelledby="insight-title">
+        <span class="signal" aria-hidden="true">↗</span>
+        <div><h2 id="insight-title">Error rate watch</h2><p id="insight-text"></p></div>
+      </section>
+      <section class="panel" aria-labelledby="breakdown">
+        <div class="panel-title"><h2 id="breakdown">Service breakdown</h2><p>Sorted by failed requests to surface the largest impact first.</p></div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Service breakdown table">
+          <table>
+            <thead><tr><th scope="col">Service</th><th scope="col">Requests</th><th scope="col">Failed</th><th scope="col">Error rate</th><th scope="col">Weekly change</th><th scope="col">Spend</th><th scope="col">Days reported</th></tr></thead>
+            <tbody id="services"></tbody>
+          </table>
+        </div>
+      </section>
+      <details id="quality"><summary>Data quality notes</summary><p id="quality-text"></p></details>
+    </div>
+  </main>
+</body>
+</html>
